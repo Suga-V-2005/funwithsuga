@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun with Suga 🎨</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+============================================================ -->
+<div id="loading-screen" class="screen active">
+  <div class="loading-content">
+    <div class="logo-glow">Fun with Suga</div>
+    <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+    <p class="loading-text">Loading the fun…</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     LANDING PAGE
+============================================================ -->
+<div id="landing-screen" class="screen">
+  <!-- Floating background shapes -->
+  <div class="bg-shapes">
+    <div class="shape s1">🎨</div>
+    <div class="shape s2">✏️</div>
+    <div class="shape s3">🌟</div>
+    <div class="shape s4">🎮</div>
+    <div class="shape s5">🖌️</div>
+    <div class="shape s6">💡</div>
+    <div class="shape s7">🎉</div>
+    <div class="shape s8">🔥</div>
+  </div>
+
+  <div class="landing-card glass-card">
+    <div class="hero-logo">
+      <span class="logo-main">Fun with Suga</span>
+      <span class="logo-sub">🎨 Draw • Guess • Win!</span>
+    </div>
+
+    <p class="hero-desc">
+      Play the ultimate drawing &amp; guessing game with friends!<br/>
+      Create a room, share the code, and let the chaos begin 🚀
+    </p>
+
+    <!-- Username input -->
+    <div class="input-group">
+      <input type="text" id="username-input" class="neon-input" placeholder="Enter your nickname…" maxlength="16" />
+    </div>
+
+    <div class="landing-btns">
+      <button class="btn btn-primary glow-btn" id="create-room-btn">
+        <span>🏠</span> Create Room
+      </button>
+      <button class="btn btn-secondary glow-btn" id="join-room-btn">
+        <span>🔗</span> Join Room
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JOIN ROOM MODAL
+============================================================ -->
+<div id="join-modal" class="modal-overlay hidden">
+  <div class="modal-card glass-card">
+    <h2>🔗 Join a Room</h2>
+    <input type="text" id="room-code-input" class="neon-input" placeholder="Enter room code…" maxlength="6" />
+    <div class="modal-btns">
+      <button class="btn btn-primary glow-btn" id="join-confirm-btn">Join!</button>
+      <button class="btn btn-outline" id="join-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LOBBY SCREEN
+============================================================ -->
+<div id="lobby-screen" class="screen">
+  <div class="lobby-card glass-card">
+    <div class="lobby-header">
+      <span class="logo-main sm">Fun with Suga</span>
+      <span class="lobby-tag">🏠 Game Lobby</span>
+    </div>
+
+    <div class="room-code-display">
+      Room Code: <span id="room-code-display">------</span>
+      <button class="copy-btn" id="copy-code-btn" title="Copy code">📋</button>
+    </div>
+
+    <p class="lobby-hint">Share this code with friends (max 5 players)</p>
+
+    <div class="players-section">
+      <h3>👥 Players</h3>
+      <div id="lobby-players" class="players-list"></div>
+    </div>
+
+    <div class="lobby-actions">
+      <button class="btn btn-primary glow-btn" id="start-game-btn">🎮 Start Game</button>
+      <button class="btn btn-outline" id="leave-lobby-btn">🚪 Leave</button>
+    </div>
+    <p class="host-note" id="host-note"></p>
+  </div>
+</div>
+
+<!-- ============================================================
+     GAME SCREEN
+============================================================ -->
+<div id="game-screen" class="screen">
+
+  <!-- Top bar -->
+  <div class="game-topbar">
+    <span class="logo-main xs">Fun with Suga 🎨</span>
+    <div class="round-info">
+      Round <span id="round-num">1</span> / <span id="total-rounds">3</span>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-circle">
+        <span id="timer-display">60</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word hint bar -->
+  <div class="word-bar">
+    <span id="word-hint-display" class="word-hint">Waiting…</span>
+    <span id="drawing-status" class="drawing-status hidden">✏️ You are drawing!</span>
+  </div>
+
+  <div class="game-body">
+
+    <!-- Left: Scoreboard -->
+    <div class="sidebar left-sidebar glass-card">
+      <h3>🏆 Scores</h3>
+      <div id="scoreboard" class="scoreboard-list"></div>
+    </div>
+
+    <!-- Center: Canvas + Tools -->
+    <div class="canvas-section">
+      <div class="canvas-wrap glass-card">
+        <canvas id="drawing-canvas"></canvas>
+        <div class="canvas-watermark">Fun with Suga</div>
+      </div>
+
+      <!-- Drawing Tools (only visible to drawer) -->
+      <div id="drawing-tools" class="tools-bar glass-card hidden">
+        <button class="tool-btn active" id="brush-btn" title="Brush">🖌️</button>
+        <button class="tool-btn" id="eraser-btn" title="Eraser">🧹</button>
+        <input type="color" id="color-picker" class="color-picker" value="#ffffff" title="Color" />
+        <div class="size-wrap">
+          <span>Size</span>
+          <input type="range" id="brush-size" min="2" max="40" value="6" class="size-slider" />
+        </div>
+        <button class="tool-btn danger" id="clear-btn" title="Clear">🗑️</button>
+      </div>
+    </div>
+
+    <!-- Right: Chat -->
+    <div class="sidebar right-sidebar glass-card">
+      <h3>💬 Chat & Guesses</h3>
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <!-- Emoji reactions -->
+      <div class="emoji-bar">
+        <button class="emoji-btn" data-emoji="😂">😂</button>
+        <button class="emoji-btn" data-emoji="🔥">🔥</button>
+        <button class="emoji-btn" data-emoji="😍">😍</button>
+        <button class="emoji-btn" data-emoji="🤔">🤔</button>
+        <button class="emoji-btn" data-emoji="👏">👏</button>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" class="neon-input sm" placeholder="Type your guess…" maxlength="50" />
+        <button class="btn btn-primary sm" id="send-btn">Send</button>
+      </div>
+    </div>
+
+  </div><!-- /game-body -->
+</div><!-- /game-screen -->
+
+<!-- ============================================================
+     WINNER OVERLAY
+============================================================ -->
+<div id="winner-overlay" class="modal-overlay hidden">
+  <div class="winner-card glass-card">
+    <div class="confetti-wrap" id="confetti-wrap"></div>
+    <div class="winner-trophy">🏆</div>
+    <h2 id="winner-title">Game Over!</h2>
+    <p id="winner-name" class="winner-name"></p>
+    <div id="final-scores" class="final-scores"></div>
+    <button class="btn btn-primary glow-btn" id="play-again-btn">🎮 Play Again</button>
+    <button class="btn btn-outline" id="exit-btn">🏠 Home</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST NOTIFICATION
+============================================================ -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- ============================================================
+     Scripts (ES Modules)
+============================================================ -->
+<script type="module" src="script.js"></script>
+</body>
+</html>
